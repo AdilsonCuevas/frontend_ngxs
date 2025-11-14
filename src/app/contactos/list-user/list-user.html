@@ -1,0 +1,40 @@
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-center">Lista de Contactos</h4>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Nombre/s</th>
+                            <th>Apellido/s</th>
+                            <th>Email</th>
+                            <th>Edad</th>
+                            <th>Teléfonos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let contact of listContacts$ | async">
+                            <td>{{ contact.first_name }}</td>
+                            <td>{{ contact.last_name }}</td>
+                            <td>{{ contact.email }}</td>
+                            <td>{{ contact.edad }}</td>
+                            <td>{{ contact.phones.join(', ') }}</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm"
+                                    [routerLink]="['/edit', contact.id]">Editar</button>
+                                <button class="btn btn-danger btn-sm"
+                                    (click)="deleteContact(contact.id)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-end gap-2">
+                    <a routerLink="/form" class="btn btn-light">Agregar Contacto</a>
+                    <a class="btn btn-dack" (click)="functionsCancelar()">Cancelar actualizacion</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

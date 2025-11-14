@@ -1,0 +1,79 @@
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-center">{{ titulo }}</h4>
+                <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="name">Nombres</label>
+                            <input type="text" formControlName="first_name" class="form-control" id="first_name"
+                                placeholder="Nombres">
+                            <small *ngIf="form.get('first_name')?.invalid && form.get('first_name')?.touched"
+                                class="text-danger">Los nombres son requeridos</small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="last_name">Apellidos</label>
+                            <input type="text" formControlName="last_name" class="form-control" id="last_name"
+                                placeholder="Apellidos">
+                            <small *ngIf="form.get('last_name')?.invalid && form.get('last_name')?.touched"
+                                class="text-danger">Los apellidos son requeridos</small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" formControlName="email" class="form-control" id="email"
+                                placeholder="Email">
+                            <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+                                class="text-danger">El email es requerido</small>
+                            <small *ngIf="form.get('email')?.errors?.['email']" class="text-danger">El email no es
+                                valido</small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="edad">Edad</label>
+                            <input type="number" formControlName="edad" class="form-control" id="edad"
+                                placeholder="edad">
+                            <small *ngIf="form.get('edad')?.invalid && form.get('edad')?.touched" class="text-danger">La
+                                edad es requerida</small>
+                            <small *ngIf="form.get('edad')?.errors?.['min']" class="text-danger">La edad debe ser mayor
+                                a 0</small>
+                            <small *ngIf="form.get('edad')?.errors?.['max']" class="text-danger">La edad debe ser menor
+                                a 100</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfonos</label>
+                        <div formArrayName="phones" class="row">
+                            <div *ngFor="let phone of phones.controls; let i = index" [formGroupName]="i"
+                                class="col-md-6 mb-3">
+                                <div class="phone-input-wrapper">
+                                    <input type="text" formControlName="number" class="form-control"
+                                        [placeholder]="'Teléfono ' + (i + 1)">
+                                    <small *ngIf="phone.get('number')?.errors?.['required']" class="text-danger">El
+                                        telefono es requerido</small>
+                                    <small *ngIf="phone.get('number')?.errors?.['minlength']" class="text-danger">El
+                                        telefono debe tener minimo 10 digitos</small>
+                                    <small *ngIf="phone.get('number')?.errors?.['maxlength']" class="text-danger">El
+                                        telefono debe tener maximo 12 digitos</small>
+                                    <small *ngIf="phone.get('number')?.errors?.['pattern']" class="text-danger">El
+                                        telefono debe ser numerico</small>
+                                    <button type="button" class="btn-remove-phone" (click)="removePhone(i)"
+                                        [disabled]="phones.length === 1" title="Eliminar teléfono">
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm mt-2" (click)="addPhone()">
+                            + Agregar Teléfono
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3 btn-lg w-100">Guardar...</button>
+                </form>
+                <a routerLink="/" class="btn btn-light mt-3">Volver</a>
+            </div>
+        </div>
+    </div>
+</div>
